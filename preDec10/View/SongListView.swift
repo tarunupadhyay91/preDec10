@@ -10,12 +10,18 @@ import SwiftUI
 struct SongListView: View {
   @StateObject var vmObj:VM
     var body: some View {
-        List(vmObj.songArr){ item in
-            SongView(obj: item, vmObj: vmObj)
-                .cornerRadius(7)
-        }
-        .task {
-            vmObj.getSongData()
+        ZStack(){
+            appBackground()
+            List(vmObj.songArr){ item in
+                SongView(obj: item, vmObj: vmObj)
+                    .cornerRadius(7)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
+            }
+            .task {
+                vmObj.getSongData()
+            }
+            .scrollContentBackground(.hidden)
         }
     }
 }
