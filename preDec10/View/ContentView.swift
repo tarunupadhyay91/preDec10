@@ -8,21 +8,29 @@
 import SwiftUI
 
 struct ContentView: View {
+    @StateObject var vmObj = VM()
+    @State private var navigationStr = "Home"
     var body: some View {
-        TabView{
-            Tab("Songs List", systemImage:  "house") {
-                SongListView()
+        NavigationStack(){
+            TabView(){
+                Tab("Songs List", systemImage:  "house") {
+                    SongListView(vmObj: vmObj)
+                        .tag(0)
+                }
+                
+                Tab("Favourite", systemImage:  "house") {
+                    FavouriteView(vmObj: vmObj)
+                        .tag("b")
+                }
+                Tab("Songs List", systemImage:  "house") {
+                    // SongListView()
+                }
+                Tab("Settings", systemImage:  "gear") {
+                    //  SongListView()
+                }
+                
             }
-            Tab("Songs List", systemImage:  "house") {
-                SongListView()
-            }
-            Tab("Songs List", systemImage:  "house") {
-                SongListView()
-            }
-            Tab("Settings", systemImage:  "gear") {
-                SongListView()
-            }
-            
+            .navigationTitle($navigationStr)
         }
     }
 }

@@ -8,11 +8,18 @@
 import SwiftUI
 
 struct FavouriteView: View {
-    var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
-    }
+    @StateObject var vmObj:VM
+      var body: some View {
+          List(vmObj.favouritesArr){ item in
+              SongView(obj: item, vmObj: vmObj)
+                  .cornerRadius(7)
+          }
+          .task {
+              vmObj.favouritesSongs()
+          }
+      }
 }
 
 #Preview {
-    FavouriteView()
+    FavouriteView(vmObj: VM())
 }

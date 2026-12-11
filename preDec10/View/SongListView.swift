@@ -8,13 +8,18 @@
 import SwiftUI
 
 struct SongListView: View {
+  @StateObject var vmObj:VM
     var body: some View {
-        List(0..<20){ item in
-            SongView()
+        List(vmObj.songArr){ item in
+            SongView(obj: item, vmObj: vmObj)
+                .cornerRadius(7)
+        }
+        .task {
+            vmObj.getSongData()
         }
     }
 }
 
 #Preview {
-    SongListView()
+    SongListView(vmObj: VM())
 }
